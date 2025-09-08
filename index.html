@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrandName — Home</title>
+  <meta name="description" content="BrandName — promoting equality and community programs." />
+  <style>
+    :root{--accent:#5c6ac4;--muted:#6b7280;--bg:#f8fafc;--radius:10px}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;color:#0f172a;background:white;line-height:1.5}
+    .container{max-width:1000px;margin:0 auto;padding:1rem}
+    header{background:#fff;border-bottom:1px solid #eef2ff;position:sticky;top:0;z-index:50}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+    .logo{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.125rem}
+    nav{display:flex;gap:1rem;align-items:center}
+    nav a{text-decoration:none;color:var(--muted);padding:.35rem .6rem;border-radius:8px}
+    nav a:hover{background:rgba(92,106,196,0.06);color:var(--accent)}
+    .nav-toggle{display:none;background:none;border:0;font-size:1.25rem}
+    .hero{padding:3.5rem 0;background:linear-gradient(180deg,rgba(92,106,196,0.06),transparent)}
+    .hero h1{font-size:2rem;margin:0 0 .5rem}
+    .hero p{margin:0 0 1rem;color:var(--muted)}
+    .btn{display:inline-block;padding:.6rem 1rem;background:var(--accent);color:#fff;border-radius:12px;text-decoration:none}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:2rem 0}
+    .card{padding:1rem;border-radius:var(--radius);background:#fff;box-shadow:0 6px 18px rgba(13,21,34,0.04)}
+    footer{border-top:1px solid #eef2ff;padding:1rem 0;margin-top:2rem;background:#fff}
+    @media (max-width:800px){
+      .nav-toggle{display:block}
+      nav{position:absolute;left:0;right:0;top:64px;background:#fff;flex-direction:column;padding:1rem;display:none}
+      nav.open{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">BrandName</a>
+      <nav id="mainNav" class="">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Equal Futures, Equal Voices</h1>
+      <p>We create programs, workshops and campaigns that promote gender equality and community empowerment.</p>
+      <a class="btn" href="about.html">Learn More</a>
+    </section>
+
+    <section class="features" aria-label="Key areas">
+      <div class="card">
+        <h3>Workshops</h3>
+        <p>Interactive sessions for schools, colleges and corporates on gender sensitivity and leadership.</p>
+      </div>
+      <div class="card">
+        <h3>Campaigns</h3>
+        <p>Digital and offline campaigns that challenge stereotypes and spark conversations.</p>
+      </div>
+      <div class="card">
+        <h3>Research</h3>
+        <p>Data-driven studies that help measure program impact and influence policy.</p>
+      </div>
+    </section>
+
+    <section style="text-align:center;padding:2rem 0">
+      <h2>Get Involved</h2>
+      <p style="color:var(--muted)">Volunteer, partner, or sign up for updates to help drive change.</p>
+      <a class="btn" href="contact.html">Contact Us</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <small>&copy; <span id="yrHome"></span> BrandName</small>
+      <nav style="display:flex;gap:.75rem">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // year and nav toggle
+    document.getElementById('yrHome').textContent = new Date().getFullYear();
+    const nav = document.getElementById('mainNav');
+    const toggle = document.getElementById('navToggle');
+    toggle.addEventListener('click', (
